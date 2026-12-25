@@ -1,0 +1,206 @@
+/* Shared by index.html and no-titles.html */
+
+:root {
+  --page: #0c1112;
+  --ink: #e8efed;
+  --muted: #b4c3bf;
+  --teal: #0a3f49;
+  --teal-light: #135560;
+  --on-light: #0b4650;
+  --line: #6f9698;
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.5 var(--sans);
+}
+
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+img { display: block; }
+a { color: var(--ink); }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+/* Top: tile photo, Andrew's photo, name and intro */
+
+.top { background: var(--teal); color: #fff; }
+
+.tile {
+  width: 100%;
+  height: clamp(300px, 38vw, 560px);
+  object-fit: cover;
+  object-position: 76% 60%;
+}
+
+.intro {
+  padding-bottom: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px 32px;
+}
+
+.portrait {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: clamp(150px, 20vw, 256px);
+  height: auto;
+  aspect-ratio: 0.82;
+  margin-top: clamp(-112px, -8vw, -96px);
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.about { flex: 1 1 320px; padding-top: 4px; display: grid; gap: 10px; }
+
+.name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.name h1 { font-size: clamp(38px, 4.4vw, 56px); line-height: 1.05; }
+.trade { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.3; color: #cfdfdc; }
+.dot { padding: 0 0.2em; font-weight: 600; }
+.dot.first { padding-left: 0; }
+
+.about-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 32px; }
+.words { flex: 1 1 320px; display: grid; gap: 10px; font-size: 19px; }
+.words p { max-width: 56ch; text-wrap: balance; }
+.words p + p { color: #e4eeec; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.button {
+  padding: 12px 25px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.solid { background: var(--ink); border-color: var(--ink); color: var(--on-light); }
+.button.solid:hover { background: #fff; }
+
+/* On narrow screens the trade drops under the name, so it doesn't need a leading dot */
+@media (max-width: 810px) { .dot.first { display: none; } }
+
+/* Keep the name on one line on small phones */
+@media (max-width: 393px) { .name h1 { font-size: calc((100vw - 40px) / 9.3); } }
+
+/* Jobs and photos */
+
+.jobs { padding-top: 48px; padding-bottom: 64px; display: grid; gap: clamp(52px, 5.6vw, 72px); }
+.job { display: grid; gap: 12px; }
+.job h2 { font-size: 28px; line-height: 1.2; }
+.job > p { max-width: 62ch; margin-bottom: 6px; font-size: 19px; text-wrap: pretty; }
+.job h2 + p { margin-top: -8px; font-size: 17px; color: var(--muted); }
+
+/* Each photo sets --r (width / height) and --min (narrowest it may get before the row wraps) */
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.photo { position: relative; flex: calc(var(--r) * 10) 1 0; min-width: min(var(--min), 100%); }
+.photo > a:first-child { display: block; cursor: zoom-in; }
+.photo img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
+
+.play {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.play::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  border: solid transparent;
+  border-width: 10px 0 10px 17px;
+  border-left-color: var(--on-light);
+}
+
+.last {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px 48px;
+  align-items: center;
+}
+.card { cursor: zoom-in; }
+.card img { width: 100%; height: auto; }
+.last p { max-width: 46ch; font-size: 19px; }
+
+/* Footer, with the fish-scale strip along its top edge */
+
+.foot { padding-top: 64px; background: url(fishscale.svg) repeat-x, var(--teal); color: #fff; }
+.foot .wrap {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 48px;
+}
+.contact {
+  display: grid;
+  font: 400 clamp(24px, 2.6vw, 32px)/1.3 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 360px) { .contact { font-size: calc((100vw - 40px) / 13.4); } }
+.contact a { padding: 6px 0; color: #fff; text-decoration: none; }
+.contact a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.foot small { padding: 8px 0; font-size: 17px; color: #dbe8e6; }
+
+/* Enlarged photo */
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #050809;
+  color: var(--ink);
+}
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer-photo { flex: 1 1 0; min-height: 0; padding: 20px 20px 0; display: flex; align-items: center; justify-content: center; }
+.viewer-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewer-bar {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 32px;
+}
+.viewer-words { flex: 1 1 260px; display: grid; gap: 2px; justify-items: start; }
+.viewer-words strong { font: 400 21px/1.25 var(--serif); }
+.viewer-words span { color: var(--muted); }
+.viewer-words a { padding: 8px 0; text-underline-offset: 4px; }
+.viewer-words > :empty, .viewer-words [hidden], .viewer-words[hidden] { display: none; }
+.viewer-buttons { display: flex; gap: 16px; }
+.viewer-buttons button {
+  width: 48px;
+  height: 48px;
+  padding: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-light);
+  cursor: pointer;
+}
+.viewer-buttons button:hover { background: #fff; }
+.viewer-buttons svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; }
