@@ -18,7 +18,7 @@ Phone photos can carry the location where they were taken. Export copies without
 
 ## Before it goes live
 
-- [ ] Andrew reads the sentences, above all the five written from the photos: striped tub, framing and concrete, shower template, four niches, hexagon floor
+- [ ] Andrew reads the sentences, above all the three written from the photos: striped tub, framing and concrete, four niches
 - [ ] Try the phone and email links from a phone
 
 An earlier version with a title on each job is in the first commit.
