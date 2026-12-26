@@ -50,10 +50,8 @@ a:hover { color: #fff; }
 
 .about { flex: 1 1 320px; padding-top: 36px; }
 .about h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; }
-.about h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; text-wrap: balance; }
 .trade { margin-top: 10px; font-size: 19px; line-height: 1.35; color: #cfdfdc; }
 .intro { margin-top: 20px; max-width: 60ch; font-size: 19px; }
-.intro a { text-underline-offset: 4px; }
 .fine { margin-top: 24px; color: #cfdfdc; }
 .dot { padding: 0 0.2em; }
 .bar { padding: 0 0.3em; opacity: .6; }
@@ -147,14 +145,17 @@ a:hover { color: #fff; }
   border-left-color: var(--on-light);
 }
 
-/* Closing: the fish-scale strip, then a band like the one at the top */
+/* Closing: the thank-you card in a band like the one at the top */
 
-.closing { padding-top: 64px; background: url(fishscale.svg) repeat-x, var(--teal); }
+.closing { padding-top: 56px; }
+.closing .band { align-items: center; }
+.closing .about { padding-top: 0; }
+.closing .contact { margin-top: 0; }
 .card { width: clamp(280px, 42vw, 520px); margin-top: clamp(-170px, -12vw, -130px); aspect-ratio: 689 / 563; cursor: zoom-in; }
 .card:focus-visible { outline-offset: 8px; }
 @media (max-width: 720px) {
-  .jobs { padding-bottom: 72px; }
-  .card { width: 100%; margin-top: 30px; }
+  .jobs { padding-bottom: 150px; }
+  .card { width: 100%; }
 }
 
 /* Enlarged photo */
