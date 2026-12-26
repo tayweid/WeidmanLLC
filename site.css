@@ -20,8 +20,8 @@ body {
   font: 17px/1.5 var(--sans);
 }
 
-h1, h2, p, figure { margin: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 400; }
+h1, p, figure { margin: 0; }
+h1 { font-family: var(--serif); font-weight: 400; }
 img { display: block; }
 a { color: var(--ink); }
 a:hover { color: #fff; }
@@ -51,7 +51,7 @@ a:hover { color: #fff; }
 .about { flex: 1 1 320px; padding-top: 36px; }
 .about h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; }
 .trade { margin-top: 10px; font-size: 19px; line-height: 1.35; color: #cfdfdc; }
-.intro { margin-top: 20px; max-width: 60ch; font-size: 19px; }
+.intro { margin-top: 20px; max-width: 72ch; font-size: 19px; text-wrap: pretty; }
 .fine { margin-top: 24px; color: #cfdfdc; }
 .dot { padding: 0 0.2em; }
 .bar { padding: 0 0.3em; opacity: .6; }
@@ -105,16 +105,17 @@ a:hover { color: #fff; }
 .job { display: grid; gap: 12px; }
 .job > p { max-width: 62ch; margin-bottom: 4px; font-size: 19px; text-wrap: pretty; }
 
-/* Each photo sets --r (width / height) and --min (narrowest it may get before the row wraps) */
+/* Each photo sets --r (width / height). Photos on a line share one height, and wrap
+   to the next line rather than get shorter than --low. */
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
-.photo { position: relative; flex: calc(var(--r) * 10) 1 0; min-width: min(var(--min), 100%); }
+.row > * { --low: 170px; flex: calc(var(--r) * 10) 1 0; min-width: min(calc(var(--r) * var(--low)), 100%); }
+.row > :first-child:nth-last-child(2), .row > :first-child:nth-last-child(2) ~ * { --low: 230px; } /* rows of two */
+.photo { position: relative; }
 .photo a { display: block; cursor: zoom-in; }
 .photo img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
 
 /* Two photos piled up to match the height of the ones beside them */
 .stack {
-  flex: calc(var(--r) * 10) 1 0;
-  min-width: min(var(--min), 100%);
   aspect-ratio: var(--r);
   display: flex;
   flex-direction: column;
