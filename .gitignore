@@ -1,1 +1,5 @@
 .DS_Store
+.claude/
+
+# Full-size files from the phone: too big for the site, and some carry a location
+originals/

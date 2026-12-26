@@ -1,13 +1,6 @@
 # Weidman LLC
 
-Andrew Weidman's website: a photo gallery of jobs, a short intro, and buttons to text or email.
-
-There are two versions of the same page. Titles are the only difference.
-
-- `index.html`: each job has a title, a sentence and its photos
-- `no-titles.html`: each job has just the sentence and its photos
-
-To use the version without titles, replace `index.html` with `no-titles.html`. Until one is picked, make text changes in both.
+Andrew Weidman's website: a photo gallery of jobs, a short intro, and his phone and email.
 
 ## Look at it
 
@@ -15,15 +8,17 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## Change it
 
-- **Words:** edit the text in the HTML. The enlarged photo view reads its title and sentence from the page.
-- **Photos:** put the file in `photos/`, then copy a `<figure class="photo">` block and change the file name (in both places), the `alt` text, `width` and `height`. In its `style`, `--r` is width divided by height, and `--min` is the narrowest the photo gets before the row wraps.
+- **Words:** edit the text in `index.html`. The enlarged photo view reads its sentence from the page. The phone and email appear at the top and the bottom.
+- **Photos:** save a JPEG about 1400 pixels wide in `photos/`, then copy a `<figure class="photo">` line and change the file name (in both places), the `alt` text, `width` and `height`. In its `style`, `--r` is width divided by height, and `--min` is the narrowest the photo gets before the row wraps.
+- **Videos:** save an MP4 (H.264) in `videos/` and copy one of the lines with `data-video`. Its photo is what shows before it plays.
 - **Colors and spacing:** `site.css`, with the colors at the top.
-- **Zoom:** `gallery.js`.
+- **Zoom and video player:** `gallery.js`.
+
+Phone photos can carry the location where they were taken. Export copies without it. Full-size originals go in `originals/`, which `.gitignore` keeps out of the repo.
 
 ## Before it goes live
 
-- [ ] Pick a version
-- [ ] Names for the two `[Project name]` jobs (wood ceiling, walk-in shower), if using titles
-- [ ] `[home town]` in the footer
-- [ ] Original photos from Andrew's phone. These came from the old website at about 720 pixels wide, and the header photo (`fishscale-tile.jpg`) was enlarged from 1280.
-- [ ] Try the text and email buttons from a phone
+- [ ] Andrew reads the sentences, above all the six written from the photos: dark floor, striped tub, framing and concrete, shower template, four niches, hexagon floor
+- [ ] Try the phone, text and email links from a phone
+
+An earlier version with a title on each job is in the first commit.
