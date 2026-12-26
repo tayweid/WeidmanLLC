@@ -51,7 +51,7 @@ a:hover { color: #fff; }
 .about { flex: 1 1 320px; padding-top: 36px; }
 .about h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; }
 .trade { margin-top: 10px; font-size: 19px; line-height: 1.35; color: #cfdfdc; }
-.intro { margin-top: 20px; max-width: 72ch; font-size: 19px; text-wrap: pretty; }
+.intro { margin-top: 20px; max-width: 62ch; font-size: 19px; text-wrap: pretty; }
 .fine { margin-top: 24px; color: #cfdfdc; }
 .dot { padding: 0 0.2em; }
 .bar { padding: 0 0.7em; opacity: .6; }
